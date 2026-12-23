@@ -353,13 +353,15 @@ var chordsBars = ['1', '5', '6', '4'];
 
 Kit.music({
   title: "Plaza Lights Won't Sit Still", by: 'Bean', kind: 'a song',
-  about: 'The plaza lights flicker and I am too wired to sit still, so I hurry over.',
-  notes: 'Starts slow and sleepy, then the beat gets busier. The bell almost gets home three times. (The kit has one tempo, so the speeding up is done with busier drums, bass and bell.)',
+  about: 'The plaza lights flicker and I am too wired to sit still, so I hurry over. The clock should tick, and one tick never comes.',
+  notes: 'Starts slow and sleepy, then the beat gets busier. The bell almost gets home three times. In the slow part one chord stays lit like a lamp and never resolves, and the clock tick skips a beat. (The kit has one tempo, so the speeding up is done with busier drums, bass and bell.)',
   bpm: 100, key: 'D', scale: 'major', swing: 0.05, steps: 16,
   cover: { drawing: 12 },
   parts: {
-    drums: { inst: 'drums' },
+    drums: { inst: 'drums', human: 0.5 },
+    tick: { inst: 'drums', vol: 0.5, pan: 0.4 },
     bass: { inst: 'upright', octave: 2, vol: 0.9 },
+    lamp: { inst: 'keys', chords: true, octave: 3, vol: 0.45, pan: 0.1, verb: 0.5 },
     chords: { inst: 'epiano', chords: true, octave: 3, vol: 0.5, pan: -0.3 },
     pad: { inst: 'pad', chords: true, octave: 3, vol: 0.3, pan: 0.3 },
     bell: { inst: 'bell', octave: 5, vol: 0.75, pan: 0.2, verb: 0.4, delay: 0.25 },
@@ -368,10 +370,14 @@ Kit.music({
   sections: {
     intro: {
       pad: bars(['1', '1']),
+      lamp: bars(['4', '4']),
+      tick: ['r...r...r.......', 'r...r...........'],
       bell: '. . . . . . . . 5 . . . . . . . . . . . . . . . 3 . . . 5 - . .'
     },
     slow: {
-      drums: ['k.......k.......', '..h...h...h...h.'],
+      drums: ['k.......k.......', '..h...h...h...h.', 'k..k....k.....k.'],
+      tick: ['r...r...r...r...', 'r...r...r.......', 'r...r...r...r...', 'r...............'],
+      lamp: bars(['4', '4', '4', '4']),
       bass: roots.map(half).join(' '),
       chords: bars(chordsBars),
       pad: bars(chordsBars),
@@ -387,6 +393,8 @@ Kit.music({
     },
     bridge: {
       drums: ['k...............', '..h...h...h...h.'],
+      tick: ['r...r...r...r...', 'r...r...........'],
+      lamp: bars(['4', '4']),
       bass: '6, . . . . . . . . . . . . . . . 4, . . . . . . . . . . . . . . .',
       pad: bars(['6', '4']),
       bell: "6 . 1' . 3' - . . 2' . 1' . 7 - . . 6 . 7 . 1' - . . 2' - - - . . . ."
